@@ -24,6 +24,9 @@ const isUnsigned =
   process.argv.includes("--unsigned") ||
   process.env.NEXU_DESKTOP_MAC_UNSIGNED === "1" ||
   process.env.NEXU_DESKTOP_MAC_UNSIGNED?.toLowerCase() === "true";
+const isX64 = process.argv.includes("--x64");
+const isArm64 = process.argv.includes("--arm64");
+const macTargetArch = isX64 ? "x64" : isArm64 ? "arm64" : process.arch;
 const dmgBuilderReleaseName = "dmg-builder@1.2.0";
 const dmgBuilderReleaseVersion = "75c8a6c";
 const dmgBuilderArch = process.arch === "arm64" ? "arm64" : "x86_64";
@@ -503,6 +506,11 @@ async function main() {
   await runElectronBuilder(
     [
       "--mac",
+      ...(macTargetArch === "x64"
+        ? ["--x64"]
+        : macTargetArch === "arm64"
+          ? ["--arm64"]
+          : []),
       "--publish",
       "never",
       `--config.electronVersion=${electronVersion}`,

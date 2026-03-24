@@ -17,7 +17,14 @@
     "prepare:web-sidecar": "node ./scripts/prepare-web-sidecar.mjs",
     "package:sidecars": "node ./scripts/prepare-runtime-sidecars.mjs --release",
     "dist:mac": "node ./scripts/dist-mac.mjs",
+    "dist:mac:arm64": "node ./scripts/dist-mac.mjs --arm64",
+    "dist:mac:x64": "node ./scripts/dist-mac.mjs --x64",
     "dist:mac:unsigned": "node ./scripts/dist-mac.mjs --unsigned",
+    "dist:win": "node ./scripts/dist-win.mjs",
+    "dist:win:x64": "node ./scripts/dist-win.mjs --x64",
+    "dist:win:arm64": "node ./scripts/dist-win.mjs --arm64",
+    "dist:linux": "node ./scripts/dist-linux.mjs",
+    "dist:linux:x64": "node ./scripts/dist-linux.mjs --x64",
     "upload:sourcemaps": "node ./scripts/upload-sourcemaps.mjs",
     "typecheck": "tsc --noEmit"
   },
@@ -118,6 +125,38 @@
       "extendInfo": {
         "LSUIElement": true
       }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "artifactName": "nexu-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "nexu-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Utility",
+      "artifactName": "nexu-${version}-${arch}.${ext}"
     },
     "dmg": {
       "size": "2g"
